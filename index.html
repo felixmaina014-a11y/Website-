@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Felix Maina | Web Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#fff;
+      color:#111;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* NAVBAR */
+
+    header{
+      background:#020817;
+      padding:20px 0;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      color:#fff;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#2563eb;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#fff;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#2563eb;
+    }
+
+    .hire-btn{
+      background:#2563eb;
+      color:#fff;
+      padding:12px 25px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      color:white;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .hero-text h4{
+      background:#2563eb;
+      display:inline-block;
+      padding:8px 15px;
+      border-radius:5px;
+      margin-bottom:20px;
+    }
+
+    .hero-text h1{
+      font-size:70px;
+      line-height:1.1;
+      margin-bottom:15px;
+    }
+
+    .hero-text h2{
+      color:#2563eb;
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      line-height:1.8;
+      margin-bottom:30px;
+      color:#ddd;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 30px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .primary{
+      background:#2563eb;
+      color:white;
+    }
+
+    .secondary{
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    /* ABOUT */
+
+    section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:50px;
+      color:#020817;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:20px;
+    }
+
+    .about-text h2{
+      font-size:42px;
+      margin-bottom:20px;
+      color:#020817;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#555;
+      margin-bottom:20px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .stat-box{
+      text-align:center;
+      padding:20px;
+      background:#f4f7ff;
+      border-radius:15px;
+    }
+
+    .stat-box h3{
+      color:#2563eb;
+      font-size:30px;
+    }
+
+    /* SERVICES */
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .service-card{
+      background:white;
+      padding:35px 25px;
+      border-radius:15px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .service-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .service-card h3{
+      margin:15px 0;
+      color:#020817;
+    }
+
+    .service-card p{
+      color:#666;
+      line-height:1.7;
+    }
+
+    .icon{
+      font-size:50px;
+      color:#2563eb;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .project-card{
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+      background:white;
+    }
+
+    .project-card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    .project-info{
+      padding:20px;
+      text-align:center;
+    }
+
+    /* WHY ME */
+
+    .why-me{
+      background:#020817;
+      color:white;
+    }
+
+    .why-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .why-card{
+      text-align:center;
+      padding:30px;
+    }
+
+    .why-card h3{
+      margin:15px 0;
+    }
+
+    /* CONTACT */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .contact-info p{
+      margin:20px 0;
+      font-size:18px;
+      color:#444;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:1px solid #ddd;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    .contact-form textarea{
+      height:150px;
+      resize:none;
+    }
+
+    .contact-form button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:15px 30px;
+      border-radius:10px;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .whatsapp-box{
+      background:#22c55e;
+      color:white;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      margin-top:30px;
+    }
+
+    .whatsapp-box a{
+      display:inline-block;
+      margin-top:20px;
+      background:white;
+      color:#22c55e;
+      padding:12px 25px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    footer{
+      background:#020817;
+      color:white;
+      text-align:center;
+      padding:25px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-content,
+      .about,
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:50px;
+      }
+
+      .hero-text h2{
+        font-size:30px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero-text h1{
+        font-size:40px;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          &lt;/&gt; Felix <span>Maina</span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="https://wa.me/254743657071" class="hire-btn">
+          Hire Me
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <h4>HELLO, I'M</h4>
+
+        <h1>Felix Maina</h1>
+
+        <h2>Professional Website Developer</h2>
+
+        <p>
+          I create modern and responsive websites for businesses,
+          salons, hotels, car hire companies, restaurants,
+          and online stores.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn primary">Hire Me</a>
+
+          <a href="https://wa.me/254743657071" class="btn secondary">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container about">
+
+      <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000&auto=format&fit=crop">
+
+      <div class="about-text">
+        <h2>About Me</h2>
+
+        <p>
+          I am a professional website developer with experience in
+          building modern, responsive and user-friendly websites.
+          I help businesses grow online through attractive and
+          SEO-friendly websites.
+        </p>
+
+        <div class="stats">
+
+          <div class="stat-box">
+            <h3>3+</h3>
+            <p>Years Experience</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>100+</h3>
+            <p>Projects</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>50+</h3>
+            <p>Happy Clients</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>24/7</h3>
+            <p>Support</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+    <div class="container">
+
+      <h2 class="section-title">My Services</h2>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="icon">💼</div>
+          <h3>Business Websites</h3>
+          <p>Professional websites for businesses and companies.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">💇</div>
+          <h3>Salon Websites</h3>
+          <p>Beautiful websites for salons and spas.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🏨</div>
+          <h3>Hotel Websites</h3>
+          <p>Modern hotel booking websites with clean designs.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🚗</div>
+          <h3>Car Hire Websites</h3>
+          <p>Rental websites with booking systems.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🛒</div>
+          <h3>E-commerce Websites</h3>
+          <p>Online stores to sell your products easily.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🎨</div>
+          <h3>Website Redesign</h3>
+          <p>Redesign old websites to look modern and attractive.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">My Recent Projects</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1000&auto=format&fit=crop">
+
+          <div class="project-info">
+            <h3>Beauty Salon Website</h3>
+            <p>Salon & Spa</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop">
+
+          <div class="project-info">
+            <h3>Car Hire Website</h3>
+            <p>Car Rental</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop">
+
+          <div class="project-info">
+            <h3>Hotel Website</h3>
+            <p>Hotel Booking</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop">
+
+          <div class="project-info">
+            <h3>Restaurant Website</h3>
+            <p>Food & Restaurant</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY ME -->
+
+  <section class="why-me">
+    <div class="container">
+
+      <h2 class="section-title" style="color:white;">
+        Why Choose Me
+      </h2>
+
+      <div class="why-grid">
+
+        <div class="why-card">
+          <div class="icon">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>I deliver projects on time.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="icon">💰</div>
+          <h3>Affordable Prices</h3>
+          <p>Quality websites at affordable prices.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="icon">📱</div>
+          <h3>Mobile Friendly</h3>
+          <p>All websites are fully responsive.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="icon">🎯</div>
+          <h3>Modern Designs</h3>
+          <p>Clean and modern website designs.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <h2 class="section-title">Contact Me</h2>
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+
+          <p>📞 0743657071</p>
+          <p>📞 0719393657</p>
+          <p>✉️ felixmaina014@gmail.com</p>
+          <p>📍 Nairobi, Kenya</p>
+          <p>📘 Facebook Page</p>
+
+        </div>
+
+        <div>
+
+          <form class="contact-form">
+
+            <input type="text" placeholder="Your Name">
+
+            <input type="email" placeholder="Your Email">
+
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit">
+              Send Message
+            </button>
+
+          </form>
+
+          <div class="whatsapp-box">
+            <h2>Chat with me on WhatsApp</h2>
+
+            <a href="https://wa.me/254743657071">
+              Chat Now
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Felix Maina — Website Developer.
+    All Rights Reserved.
+  </footer>
+
+</body>
+</html>
